@@ -1,0 +1,27 @@
+<!DOCTYPE html>   
+<head>       
+<meta charset="utf-8">   
+</head>  
+<body> 
+<div style="color:blue;font-size:60px;"> 
+<script language="JavaScript">
+ 
+var N0=prompt("N0=",""); 
+var t=prompt("t=","");
+var T12=prompt("T1/2=","");
+  
+var N0_soc=parseFloat(N0); 
+var t_soc=parseFloat(t);
+var T12_soc=parseFloat(T12); 
+<!-- Michal Sochanski-->
+var lambda_soc= Math.log(2)/T12_soc;
+var N_soc=N0_pyl*Math.pow(Math.E, -lambda_soc*t_soc);
+document.write("N0="+N0_soc+" [sztuk]"+"<br>"); 
+document.write("t="+t_soc+" [lat]"+"<br>");
+document.write("T1/2="+T12_soc+" [lat]"+"<br>"); 
+document.write("Lambda="+lambda_soc.toFixed(7)+" [1/rok]"+"<br>");
+document.write("N="+N_soc.toFixed(7)+" [sztuk]"+"<br>");
+</script> 
+</div> 
+</body> 
+</html> 

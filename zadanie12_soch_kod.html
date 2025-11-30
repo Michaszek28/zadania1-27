@@ -1,0 +1,50 @@
+<html>
+<head>
+ <script type="text/javascript">
+ function okno_zamknij_siejka()
+ {
+ window.close()
+ }
+ </script>
+</head>
+<body>
+ <form>
+ <textarea name="siejka" cols="80" rows="20" readonly>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Ile sekund - dni i godziny Sochański 3K</title>
+</head>
+<body>
+<div style="color:green; font-size:58px;">
+<script>
+
+var D1_soc = prompt("Podaj pierwszy dzień stycznia (D1):", "");
+var G1_soc= prompt("Podaj godzinę w tym dniu (G1):", "");
+var D2_soc = prompt("Podaj drugi dzień stycznia (D2):", "");
+var G2_soc = prompt("Podaj godzinę w tym dniu (G2):", "");
+
+var D1_soc1 = parseFloat(D1_soc);
+var G1_soc1 = parseFloat(G1_soc);
+var D2_soc1 = parseFloat(D2_soc);
+var G2_soc1 = parseFloat(G2_soc);
+var roznica_dni = D1_soc1 - D2_soc1;
+var roznica_godzin_z_dni = roznica_dni * 24;
+var roznica_godzin = roznica_godzin_z_dni + (G1_soc1 - G2_soc1);
+var ilosc_sekund = roznica_godzin * 3600;
+document.write("Między dniem " + D1_soc1 + " godz. " + G1_soc1 + 
+               " a dniem " + D2_soc1 + " godz. " + G2_soc1 + 
+               " minęło " + ilosc_sekund + " sekund.");
+
+</script>
+</div>
+</body>
+</html>
+ </textarea>
+</form>
+<input type="button" value="zamknij okno" onclick="okno_zamknij_siejka()"/>
+<script type="text/javascript">
+</script>
+</body>
+</html>

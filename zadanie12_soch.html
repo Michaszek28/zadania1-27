@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Ile sekund – dni i godziny Sochański 3K</title>
+</head>
+<body>
+<div style="color:green; font-size:53px;">
+<script>
+//Wczytanie danych od użytkownika
+var D1_soc= prompt("Podaj pierwszy dzień stycznia (D1_soc1):", "");
+var G1_soc = prompt("Podaj godzinę w tym dniu (G1_soc1):", "");
+var D2_soc = prompt("Podaj drugi dzień stycznia (D2_soc2):", "");
+var G2_soc = prompt("Podaj godzinę w tym dniu (G2_soc2):", "");
+
+// Konwersja tekstu z prompt na liczby
+var D1_soc = parseFloat(D1_soc);
+var G1_soc = parseFloat(G1_soc);
+var D2_soc = parseFloat(D2_soc);
+var G2_soc = parseFloat(G2_soc);
+
+// Obliczenie różnicy dni
+var roznica_dni = D1_soc - D2_soc;
+
+// Przeliczenie różnicy dni na godziny
+var roznica_godzin_z_dni = roznica_dni * 24;
+
+// Dodanie różnicy godzin
+var roznica_godzin = roznica_godzin_z_dni + (G1_soc - G2_soc);
+
+// Przeliczenie na sekundy
+var ilosc_sekund = roznica_godzin * 3600;
+
+// Wyświetlenie wyniku
+document.write("Między dniem " + D1_soc + " godz. " + G1_soc + 
+               " a dniem " + D2_soc + " godz. " + G2_soc + 
+               " minęło " + ilosc_sekund + " sekund.");
+
+</script>
+</div>
+</body>
+</html>

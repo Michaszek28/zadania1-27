@@ -1,0 +1,45 @@
+ <html lang="pl-PL"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <link rel="stylesheet" href="styl.css"> 
+ </head> 
+<body> 
+ <script type="text/javascript"> 
+  function pole_sochanski(a, b, h) 
+   { 
+   var a_pyl= parseFloat(a); 
+   var b_pyl= parseFloat(b); 
+   var h_pyl= parseFloat(h); 
+var d= 1/2*(a_soc+b_soc)*h_soc;
+  document.getElementsByName('Pole')[0].value=d.toFixed(2);
+   } 
+  function obwod_sochanski(a, b, h) 
+   { 
+   var a_soc= parseFloat(a); 
+   var b_soc= parseFloat(b);
+   var h_soc= parseFloat(h);
+   var c= Math.abs(a_soc-b_soc)/2;
+   var d= Math.sqrt(Math.pow(c, 2)+ Math.pow(h_soc, 2));
+   var o= a_pyl+b_soc+2*d;
+        document.getElementsByName('obw')[0].value=o.toFixed(2); 
+   } 
+ </script> 
+ <form name="formularz" action="..." onsubmit="pole_sochanski(this.pod.value,this.pod2.value,this.wysokosc.value); 
+obwod_sochanski(this.pod.value,this.pod2.value,this.wysokosc.value);return false">   
+     Podaj a= 
+        <input  size="6"  name="pod"> 
+     Podaj b= 
+        <input  size="6"  name="pod2"> 
+     Podaj h= 
+        <input  size="6"  name="wysokosc"> 
+
+                       <br>   <br> 
+         <input  TYPE="submit"  Value="oblicz" > 
+                       <br>   <br> 
+       Pole= 
+           <input  size="6"  name="Pole"> 
+       Obwod= 
+          <input  size="6"  name="obw"> 
+</form>
+</body> 
+</html> 

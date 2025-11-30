@@ -1,0 +1,1 @@
+document.write("wykonał: Michał Sochański mój numer w dzienniku 23, czyli mam układ [(23) mod 4=3] układ 3".fontcolor("red").bold().fontsize(7)+"<br>");

@@ -1,0 +1,85 @@
+<html>
+<head>
+<title>Obliczanie drabiny i kąta</title>
+
+<script>
+function Drabina(d, x) {
+    let c = parseFloat(d);
+    let h = parseFloat(x);
+
+    if (isNaN(c) || isNaN(h)) return;
+
+    let drab = Math.sqrt(c * c + h * h);
+
+    document.getElementsByName("drab")[0].value = drab.toFixed(2);
+    document.getElementById("pokaz1").innerHTML =
+        "Drabina = " + drab.toFixed(2) + " cm";
+
+    return drab;
+}
+
+function Alfa(d, x) {
+    let c = parseFloat(d);
+    let h = parseFloat(x);
+
+    if (isNaN(c) || isNaN(h)) return;
+
+    let drab = Math.sqrt(c * c + h * h);
+    let sinA = h / drab;
+
+    let rad = Math.asin(sinA);
+    let deg = rad * (180 / Math.PI);
+
+    document.getElementsByName("alfa")[0].value = deg.toFixed(2);
+    document.getElementById("pokaz2").innerHTML =
+        "Alfa = " + deg.toFixed(2) + "°";
+
+    return deg;
+}
+
+function okno_zamknij_bilyi() {
+    window.close();
+}
+</script>
+
+</head>
+<body>
+
+<h2>Obliczanie drabiny i kąta</h2>
+
+<form name="formularz" action=""
+      onsubmit="Drabina(this.bok_d.value, this.bok_x.value);
+                Alfa(this.bok_d.value, this.bok_x.value);
+                return false;">
+
+Podaj d:  
+<input size="6" name="bok_d"><br><br>
+
+Podaj x:  
+<input size="6" name="bok_x"><br><br>
+
+<input type="submit" value="oblicz"><br><br>
+
+Drabina:  
+<input size="6" name="drab"><br><br>
+
+Alfa:  
+<input size="6" name="alfa"><br><br>
+
+</form>
+
+<table border="1" cellpadding="10">
+<tr>
+<td id="pokaz1"></td>
+</tr>
+<tr>
+<td id="pokaz2"></td>
+</tr>
+</table>
+
+<br>
+
+<input type="button" value="zamknij okno" onclick="okno_zamknij_bilyi()"/>
+
+</body>
+</html>
